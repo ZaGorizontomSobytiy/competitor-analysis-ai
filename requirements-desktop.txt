@@ -1,0 +1,12 @@
+# Desktop UI
+PyQt6>=6.6.0
+
+# Build (optional, only for exe creation)
+# PyInstaller>=6.10.0
+
+# HTTP client
+requests>=2.31.0
+
+# Utilities
+python-dotenv>=1.0.0
+

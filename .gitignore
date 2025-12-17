@@ -1,0 +1,57 @@
+# Secrets and Environment
+.env
+*.key
+*.pem
+
+# Python
+.venv/
+.venv-desktop/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Node.js (Frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.exe
+*.app
+*.dmg
+
+# Data and temporary files
+data/
+history.json
+screenshots/
+*.log
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing (не включаем в production)
+tests/
+test_*.py
+*_test.py
+demo_*.py
+temp_*.py
+
