@@ -36,6 +36,13 @@ AI-powered инструмент для комплексного анализа �
 - Open Graph данные
 - Определение технологического стека
 - Автопарсинг конкурентов из конфига
+- **VPN-aware workflow:** парсинг БЕЗ VPN → AI анализ С VPN
+
+### 🔄 Сравнительный анализ
+- Анализ двух сайтов одновременно (ваш vs конкурент)
+- AI-driven сравнение сильных/слабых сторон
+- Детальные рекомендации по улучшению
+- Визуальное и контентное сравнение
 
 ### 📊 История анализов
 - Сохранение всех анализов
@@ -55,11 +62,16 @@ AI-powered инструмент для комплексного анализа �
 ### Desktop
 - **PyQt6** - современный GUI
 - **PyInstaller** - сборка в EXE
-- **Matplotlib** - визуализация данных
+
+### Web Frontend
+- **React 18** - современный UI
+- **Vite** - быстрая сборка
+- **Material-UI (MUI)** - красивые компоненты
+- **Axios** - HTTP клиент
 
 ### AI Models
 - `anthropic/claude-3-haiku` - анализ текста
-- `openai/gpt-4-vision-preview` - анализ изображений
+- `anthropic/claude-3.5-sonnet` - анализ изображений (vision)
 - `google/gemini-pro` - альтернативные модели
 
 ## 🚀 Быстрый старт
@@ -92,6 +104,8 @@ pip install -r requirements-desktop.txt
 
 ### 3. Конфигурация
 
+⚠️ **ВАЖНО:** Никогда не коммитьте файл `.env` с вашими API ключами!
+
 Создайте файл `.env` на основе `env.example`:
 
 ```env
@@ -99,7 +113,7 @@ pip install -r requirements-desktop.txt
 OPENROUTER_API_KEY=your_api_key_here
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 TEXT_MODEL=anthropic/claude-3-haiku
-VISION_MODEL=openai/gpt-4-vision-preview
+VISION_MODEL=anthropic/claude-3.5-sonnet
 
 # Backend Configuration
 FLASK_HOST=127.0.0.1
@@ -135,6 +149,19 @@ Backend запустится на `http://127.0.0.1:5000`
 ```bash
 python desktop/main.py
 ```
+
+### 6. Запуск Web версии (опционально)
+
+```bash
+# Установка зависимостей
+cd frontend
+npm install
+
+# Запуск dev сервера
+npm run dev
+```
+
+Web версия будет доступна на `http://localhost:5173`
 
 ## 📦 Сборка исполняемого файла
 
@@ -172,7 +199,7 @@ POST /api/analyze/image
 Content-Type: multipart/form-data
 
 image: <файл>
-model: openai/gpt-4-vision-preview
+model: anthropic/claude-3.5-sonnet
 ```
 
 #### Парсинг URL
@@ -226,6 +253,14 @@ competitor-analysis-ai/
 │   ├── assets/               # Ресурсы (стили, иконки)
 │   ├── main.py               # Точка входа
 │   └── build.py              # PyInstaller скрипт
+│
+├── frontend/                  # Web приложение (React)
+│   ├── src/
+│   │   ├── components/       # React компоненты
+│   │   ├── services/         # API клиент
+│   │   └── theme/            # MUI тема
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── data/                      # Данные (в .gitignore)
 │   ├── history.json
@@ -376,9 +411,11 @@ MIT License - см. [LICENSE](LICENSE)
 
 ## 🎯 Roadmap
 
+- [x] Сравнение конкурентов side-by-side ✅
+- [x] Web версия (React) ✅
+- [x] VPN-aware парсинг ✅
 - [ ] Экспорт результатов в PDF/Excel
 - [ ] Scheduled автопарсинг
-- [ ] Сравнение конкурентов side-by-side
 - [ ] Email уведомления об изменениях
 - [ ] Dashboard с аналитикой
 - [ ] Multi-language поддержка
